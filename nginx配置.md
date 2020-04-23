@@ -10,7 +10,7 @@
             proxy_pass  http://localhost:81;
         }
         location /trojan  {
-            proxy_pass   http://localhost:81/trojan;
+            proxy_pass   http://localhost:81;
             proxy_http_version 1.1;
             proxy_set_header Upgrade $http_upgrade;
             proxy_set_header Connection "Upgrade";
