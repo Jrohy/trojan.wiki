@@ -6,14 +6,8 @@
         location /admin {
             proxy_pass   http://localhost:81/;
         }
-        location /js {
-            proxy_pass   http://localhost:81/js;
-        }
-        location /css {
-            proxy_pass   http://localhost:81/css;
-        }
-        location /vendor {
-            proxy_pass   http://localhost:81/vendor;
+        location ~* ^/(js|css|vendor|common|auth)/ {
+            proxy_pass  http://localhost:81;
         }
         location /trojan  {
             proxy_pass   http://localhost:81/trojan;
@@ -21,11 +15,5 @@
             proxy_set_header Upgrade $http_upgrade;
             proxy_set_header Connection "Upgrade";
             proxy_set_header Host $host;
-        }
-        location /common  {
-            proxy_pass   http://localhost:81/common;
-        }
-        location /auth  {
-            proxy_pass   http://localhost:81/auth;
         }
 ```
