@@ -13,4 +13,8 @@
             proxy_set_header Connection "Upgrade";
             proxy_set_header Host $host;
         }
+        # http强制跳转到https
+        if ( $remote_addr != 127.0.0.1 ){
+            rewrite ^/(.*)$ https://example.com/$1 redirect;
+        }  
 ```
