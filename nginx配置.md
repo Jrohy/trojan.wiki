@@ -6,7 +6,7 @@
         location /admin {
             proxy_pass   http://localhost:81/;
         }
-        location ~* ^/(js|css|vendor|common|auth|trojan)/ {
+        location ~* ^/(static|common|auth|trojan)/ {
             proxy_pass  http://localhost:81;
             proxy_http_version 1.1;
             proxy_set_header Upgrade $http_upgrade;
